@@ -1,0 +1,145 @@
+/**
+ * RoutineGrid Design Tokens
+ * Warm Cream Minimalist System — Apple × Linear × Notion
+ */
+
+:root {
+  /* ── Surfaces & Canvas ────────────────────────────────────── */
+  --bg-canvas: #F7F6F1;
+  --surface-sheet: #FFFFFF;
+  --surface-recessed: #F0EFE9;
+  --surface-hover: #EAE8E0;
+  --surface-active: #E2E0D6;
+
+  /* ── Text & Ink ───────────────────────────────────────────── */
+  --ink-primary: #171816;
+  --ink-secondary: #5E6058;
+  --ink-muted: #6D6F67;
+  --ink-inverse: #FFFFFF;
+
+  /* ── Borders ──────────────────────────────────────────────── */
+  --border-hairline: #E5E4DE;
+  --border-subtle: #EEEDE7;
+  --border-strong: #171816;
+
+  /* ── Accents & Semantic Status ────────────────────────────── */
+  --accent: #287C70;
+  --accent-hover: #20675E;
+  --accent-subtle: rgba(40, 124, 112, 0.10);
+  --accent-border: rgba(40, 124, 112, 0.28);
+
+  --success: #36866C;
+  --success-subtle: rgba(54, 134, 108, 0.10);
+  --warning: #D49A45;
+  --warning-subtle: rgba(212, 154, 69, 0.12);
+  --destructive: #C65C5C;
+  --destructive-subtle: rgba(198, 92, 92, 0.10);
+  --destructive-border: rgba(198, 92, 92, 0.28);
+
+  /* Legacy aliases for smooth compatibility */
+  --accent-signal: var(--accent);
+  --accent-signal-hover: var(--accent-hover);
+  --accent-signal-subtle: var(--accent-subtle);
+  --accent-signal-border: var(--accent-border);
+  --accent-counter: var(--accent);
+  --accent-counter-hover: var(--accent-hover);
+  --accent-counter-subtle: var(--accent-subtle);
+  --accent-counter-border: var(--accent-border);
+  --danger: var(--destructive);
+  --danger-subtle: var(--destructive-subtle);
+
+  /* ── Calendar Heatmap Ramp ────────────────────────────────── */
+  --heat-0: #F0EFE9;
+  --heat-1: #DCEEEB;
+  --heat-2: #A6D6CE;
+  --heat-3: #57A69A;
+  --heat-4: #287C70;
+
+  /* ── Typography ───────────────────────────────────────────── */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.625rem;    /* 26px */
+  --text-3xl: 2.375rem;    /* 38px */
+
+  --tracking-tight: -0.02em;
+  --tracking-micro: 0.07em;
+
+  /* ── Spacing Scale (4px / 8px multiples) ──────────────────── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* ── Radii ────────────────────────────────────────────────── */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 9999px;
+
+  /* ── Subtle Elevation ─────────────────────────────────────── */
+  --shadow-sheet: 0 1px 2px rgba(23, 24, 22, 0.03);
+  --shadow-float: 0 10px 28px -6px rgba(23, 24, 22, 0.12), 0 2px 6px rgba(23, 24, 22, 0.04);
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  --dur-fast: 140ms;
+  --dur-normal: 220ms;
+
+  /* ── Layout Dimensions ────────────────────────────────────── */
+  --rail-width: 232px;
+  --rail-collapsed: 72px;
+  --topbar-height: 56px;
+  --bottombar-height: 64px;
+  --touch-target: 44px;
+}
+
+/* Optional Dark Mode (Warm Charcoal) */
+[data-theme="dark"] {
+  --bg-canvas: #141513;
+  --surface-sheet: #1C1E1B;
+  --surface-recessed: #252723;
+  --surface-hover: #2C2F2A;
+  --surface-active: #343731;
+
+  --ink-primary: #F3F2ED;
+  --ink-secondary: #A6A89F;
+  --ink-muted: #989A91;
+  --ink-inverse: #141513;
+
+  --border-hairline: #2B2D28;
+  --border-subtle: #232521;
+  --border-strong: #E2E1DB;
+
+  --accent: #389E90;
+  --accent-hover: #47B3A4;
+  --accent-subtle: rgba(56, 158, 144, 0.16);
+  --accent-border: rgba(56, 158, 144, 0.35);
+
+  --success: #45A182;
+  --success-subtle: rgba(69, 161, 130, 0.16);
+  --warning: #E0A854;
+  --warning-subtle: rgba(224, 168, 84, 0.16);
+  --destructive: #D97272;
+  --destructive-subtle: rgba(217, 114, 114, 0.16);
+  --destructive-border: rgba(217, 114, 114, 0.35);
+
+  --heat-0: #252723;
+  --heat-1: #1E3632;
+  --heat-2: #24524B;
+  --heat-3: #2C786D;
+  --heat-4: #389E90;
+
+  --shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-float: 0 12px 32px -6px rgba(0, 0, 0, 0.45);
+}

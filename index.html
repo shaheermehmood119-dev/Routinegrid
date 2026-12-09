@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QMM44XW2L6"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- White-Hat Technical SEO -->
+    <title>RoutineGrid — Free Habit Tracker &amp; Pomodoro Focus Timer</title>
+    <meta name="description" content="Free offline-first habit tracker and Pomodoro focus timer PWA. Build daily routines, track streaks, and sync across devices with no login required.">
+    <meta name="keywords" content="habit tracker, pomodoro timer, daily routine planner, offline habit tracker, focus timer PWA, streak tracker">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="RoutineGrid">
+    <meta name="application-name" content="RoutineGrid">
+    <link rel="canonical" href="https://routinegrid.netlify.app/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://routinegrid.netlify.app/">
+    <meta property="og:title" content="RoutineGrid — Free Habit Tracker &amp; Pomodoro Focus Timer">
+    <meta property="og:description" content="Track daily habits, run Pomodoro deep-work blocks, and optionally sync across devices. Offline-first PWA.">
+    <meta property="og:image" content="https://routinegrid.netlify.app/icon-512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:site_name" content="RoutineGrid">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="RoutineGrid — Free Habit Tracker &amp; Pomodoro Focus Timer">
+    <meta name="twitter:description" content="Offline-first habit tracker and Pomodoro workstation with optional cloud sync.">
+    <meta name="twitter:image" content="https://routinegrid.netlify.app/icon-512.png">
+
+    <!-- Truthful Application Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "RoutineGrid",
+        "description": "An offline-first habit tracker and Pomodoro focus timer with optional Supabase cloud sync.",
+        "url": "https://routinegrid.netlify.app/",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Any",
+        "dateModified": "2026-12-06",
+        "featureList": ["Daily habit tracking", "25-minute Pomodoro focus timer", "Consistency heatmap calendar", "Offline-first PWA", "Optional cloud sync"],
+        "isAccessibleForFree": true,
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <!-- PWA & Icons -->
+    <meta name="theme-color" content="#F7F6F1" id="meta-theme-color">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="RoutineGrid">
+    <meta name="google-site-verification" content="25raMILiXhWz3XLYfS7EcSu5n2YnBIuqAcz_3lXwp-0">
+
+    <!-- Typography: Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="design-tokens.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Persistent Collapsible Left Rail (Desktop >= 1024px) -->
+        <aside id="app-rail" class="rail" aria-label="Workspace navigation">
+            <div class="rail-header">
+                <button type="button" class="brand-btn" data-nav="dashboard" aria-label="RoutineGrid Home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <span class="brand-grid-icon">
+                            <span class="brand-cell"></span><span class="brand-cell"></span><span class="brand-cell on"></span>
+                            <span class="brand-cell"></span><span class="brand-cell on"></span><span class="brand-cell"></span>
+                            <span class="brand-cell on"></span><span class="brand-cell"></span><span class="brand-cell"></span>
+                        </span>
+                    </span>
+                    <span class="brand-name">RoutineGrid</span>
+                </button>
+                <button type="button" id="rail-collapse-btn" class="rail-collapse-btn" aria-label="Collapse navigation rail" aria-expanded="true"></button>
+            </div>
+
+            <nav class="rail-nav" aria-label="Primary">
+                <span class="micro-label rail-section-title">Workspace</span>
+                <button type="button" class="rail-btn" data-tab="dashboard">
+                    <span class="rail-icon" data-icon="checkSquare"></span>
+                    <span class="rail-label">Today</span>
+                </button>
+                <button type="button" class="rail-btn" data-tab="calendar">
+                    <span class="rail-icon" data-icon="calendar"></span>
+                    <span class="rail-label">Calendar</span>
+                </button>
+                <button type="button" class="rail-btn" data-tab="focus">
+                    <span class="rail-icon" data-icon="timer"></span>
+                    <span class="rail-label">Focus</span>
+                </button>
+                <button type="button" class="rail-btn" data-tab="insights">
+                    <span class="rail-icon" data-icon="barChart"></span>
+                    <span class="rail-label">Statistics</span>
+                </button>
+
+                <span class="micro-label rail-section-title">System</span>
+                <button type="button" class="rail-btn" data-tab="settings">
+                    <span class="rail-icon" data-icon="settings"></span>
+                    <span class="rail-label">Settings</span>
+                </button>
+                <button type="button" id="install-btn" class="rail-btn hidden">
+                    <span class="rail-icon" data-icon="download"></span>
+                    <span class="rail-label">Install App</span>
+                </button>
+            </nav>
+
+            <div class="rail-footer">
+                <div class="rail-sync-pill" id="rail-sync-pill">
+                    <span class="sync-indicator" id="rail-sync-dot" aria-hidden="true"></span>
+                    <span class="rail-sync-text" id="rail-sync-text">Local Mode</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="workspace-col">
+            <!-- Slim Sticky 56px Utility Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="topbar-mobile-brand" data-nav="dashboard" aria-label="RoutineGrid Home">
+                        <span class="brand-grid-icon brand-grid-sm" aria-hidden="true">
+                            <span class="brand-cell"></span><span class="brand-cell"></span><span class="brand-cell on"></span>
+                            <span class="brand-cell"></span><span class="brand-cell on"></span><span class="brand-cell"></span>
+                            <span class="brand-cell on"></span><span class="brand-cell"></span><span class="brand-cell"></span>
+                        </span>
+                        <span>RoutineGrid</span>
+                    </button>
+                    <span class="topbar-date" id="topbar-date"></span>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="xp-pill" aria-live="polite" aria-atomic="true" title="Experience & Level">
+                        <span class="xp-level" id="level-display">LVL 1</span>
+                        <div class="xp-bar-track" role="progressbar" aria-label="XP progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xp-bar-track">
+                            <div id="xp-bar" class="xp-bar-fill"></div>
+                        </div>
+                        <span class="xp-text" id="xp-text-display">0/100</span>
+                    </div>
+
+                    <div class="user-menu-wrap" id="user-menu-wrap"></div>
+                </div>
+            </header>
+
+            <main id="app-container" class="workspace-main" aria-live="polite" aria-atomic="false"><h1 class="view-title sr-only">RoutineGrid — Free Habit Tracker &amp; Pomodoro Focus Timer</h1><noscript><p>RoutineGrid is a free, offline-first habit tracker and Pomodoro focus timer PWA with streaks, consistency heatmaps, and optional cloud sync.</p></noscript></main>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation (< 1024px) -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button type="button" class="mobile-nav-btn" data-tab="dashboard">
+            <span class="mobile-nav-icon" data-icon="checkSquare"></span>
+            <span>Today</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="calendar">
+            <span class="mobile-nav-icon" data-icon="calendar"></span>
+            <span>Calendar</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="focus">
+            <span class="mobile-nav-icon" data-icon="timer"></span>
+            <span>Focus</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="insights">
+            <span class="mobile-nav-icon" data-icon="barChart"></span>
+            <span>Stats</span>
+        </button>
+        <button type="button" class="mobile-nav-btn" data-tab="settings">
+            <span class="mobile-nav-icon" data-icon="settings"></span>
+            <span>Settings</span>
+        </button>
+    </nav>
+
+    <!-- Habit Create / Edit Modal -->
+    <div id="habit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
+        <div class="modal-sheet modal-sheet-wide">
+            <button type="button" class="modal-close-btn" data-close-modal="habit-modal" aria-label="Close habit editor"></button>
+            <div class="micro-label" id="habit-modal-kicker">New Habit</div>
+            <h2 id="habit-modal-title" class="modal-title">Create Habit</h2>
+
+            <form id="habit-editor-form" class="habit-editor-form">
+                <input type="hidden" id="habit-edit-id" value="">
+
+                <div class="field-group">
+                    <label for="habit-name-input" class="field-label">Habit name</label>
+                    <input type="text" id="habit-name-input" class="field-input" placeholder="e.g., Read 20 pages" maxlength="60" required autocomplete="off">
+                    <div id="habit-name-error" class="field-error hidden" role="alert"></div>
+                </div>
+
+                <div class="field-row-2">
+                    <div class="field-group">
+                        <label for="habit-category-select" class="field-label">Category</label>
+                        <select id="habit-category-select" class="field-input">
+                            <option value="Health">Health</option>
+                            <option value="Focus">Focus</option>
+                            <option value="Learning">Learning</option>
+                            <option value="Mindfulness">Mindfulness</option>
+                            <option value="Lifestyle">Lifestyle</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="habit-frequency-select" class="field-label">Frequency</label>
+                        <select id="habit-frequency-select" class="field-input">
+                            <option value="daily">Every day</option>
+                            <option value="weekdays">Weekdays (Mon–Fri)</option>
+                            <option value="weekends">Weekends (Sat–Sun)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <span class="field-label">Icon</span>
+                    <div id="habit-icon-picker" class="icon-picker" role="radiogroup" aria-label="Habit icon"></div>
+                </div>
+
+                <button type="button" id="habit-advanced-toggle" class="btn-text-toggle" aria-expanded="false" aria-controls="habit-advanced-fields">
+                    <span>More options (description, target, reminder)</span>
+                    <span data-icon="chevronRight" class="toggle-chevron"></span>
+                </button>
+
+                <div id="habit-advanced-fields" class="habit-advanced-fields hidden">
+                    <div class="field-group">
+                        <label for="habit-desc-input" class="field-label">Description <span class="optional-tag">Optional</span></label>
+                        <input type="text" id="habit-desc-input" class="field-input" placeholder="Short note or cue (e.g., After morning coffee)" maxlength="100" autocomplete="off">
+                    </div>
+
+                    <div class="field-row-2">
+                        <div class="field-group">
+                            <label for="habit-target-input" class="field-label">Daily target <span class="optional-tag">Optional</span></label>
+                            <input type="text" id="habit-target-input" class="field-input" placeholder="e.g., 2L, 30 min" maxlength="24" autocomplete="off">
+                        </div>
+                        <div class="field-group">
+                            <label for="habit-reminder-input" class="field-label">Reminder time <span class="optional-tag">Optional</span></label>
+                            <input type="time" id="habit-reminder-input" class="field-input">
+                        </div>
+                    </div>
+
+                    <label id="habit-paused-row" class="checkbox-row hidden">
+                        <input type="checkbox" id="habit-paused-input">
+                        <span>Pause this habit (keep history without counting toward today)</span>
+                    </label>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-ghost-pill" data-close-modal="habit-modal">Cancel</button>
+                    <button type="submit" id="habit-save-btn" class="btn-accent-pill">Save Habit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+        <div class="modal-sheet">
+            <button type="button" class="modal-close-btn" data-close-modal="auth-modal" aria-label="Close authentication modal"></button>
+            <div class="micro-label">Cloud Sync</div>
+            <h2 id="auth-modal-title" class="modal-title">RoutineGrid Account</h2>
+            <p class="view-subtitle" id="auth-subtitle">Sign in to sync across devices</p>
+
+            <div id="auth-error" class="auth-msg error hidden" role="alert"></div>
+            <div id="auth-success" class="auth-msg success hidden" role="status"></div>
+
+            <form id="auth-login-form" class="auth-form">
+                <label for="auth-email" class="sr-only">Email address</label>
+                <input type="email" class="field-input" id="auth-email" placeholder="Email address" autocomplete="email" required>
+                <label for="auth-password" class="sr-only">Password</label>
+                <input type="password" class="field-input" id="auth-password" placeholder="Password" autocomplete="current-password" required>
+                <div class="auth-links" style="text-align:right">
+                    <button type="button" class="auth-link-btn" data-auth-mode="reset">Forgot password?</button>
+                </div>
+                <button type="submit" class="btn-primary-pill" id="auth-login-btn">Sign In</button>
+                <button type="button" class="btn-ghost-pill" data-close-modal="auth-modal">Continue Locally</button>
+                <div class="auth-links">
+                    No account? <button type="button" class="auth-link-btn" data-auth-mode="signup">Create one</button>
+                </div>
+            </form>
+
+            <form id="auth-signup-form" class="auth-form hidden">
+                <label for="auth-signup-name" class="sr-only">Display name</label>
+                <input type="text" class="field-input" id="auth-signup-name" placeholder="Display name" autocomplete="name" maxlength="40">
+                <label for="auth-signup-email" class="sr-only">Email address</label>
+                <input type="email" class="field-input" id="auth-signup-email" placeholder="Email address" autocomplete="email" required>
+                <label for="auth-signup-password" class="sr-only">Password</label>
+                <input type="password" class="field-input" id="auth-signup-password" placeholder="Password (min 6 characters)" autocomplete="new-password" required>
+                <button type="submit" class="btn-primary-pill" id="auth-signup-btn">Create Account</button>
+                <button type="button" class="btn-ghost-pill" data-close-modal="auth-modal">Continue Locally</button>
+                <div class="auth-links">
+                    Already registered? <button type="button" class="auth-link-btn" data-auth-mode="login">Sign In</button>
+                </div>
+            </form>
+
+            <form id="auth-reset-form" class="auth-form hidden">
+                <label for="auth-reset-email" class="sr-only">Email address</label>
+                <input type="email" class="field-input" id="auth-reset-email" placeholder="Email address" autocomplete="email" required>
+                <button type="submit" class="btn-primary-pill" id="auth-reset-btn">Send Reset Link</button>
+                <div class="auth-links">
+                    <button type="button" class="auth-link-btn" data-auth-mode="login">Back to Sign In</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pre-Checked Habits Confirmation Modal -->
+    <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="modal-sheet">
+            <h2 id="confirm-modal-title" class="modal-title">Yesterday's Planned Habits</h2>
+            <p class="view-subtitle">Confirm which pre-planned habits you completed yesterday.</p>
+            <div id="confirm-habits-list" class="confirm-list"></div>
+            <div class="modal-actions">
+                <button type="button" id="confirm-no-btn" class="btn-ghost-pill">Clear</button>
+                <button type="button" id="confirm-yes-btn" class="btn-accent-pill">Mark Completed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reusable Action Confirmation Modal (replaces native confirm()) -->
+    <div id="app-dialog-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <div class="modal-sheet">
+            <h2 id="dialog-title" class="modal-title">Confirm Action</h2>
+            <p id="dialog-desc" class="view-subtitle" style="margin-top:8px;"></p>
+            <div class="modal-actions">
+                <button type="button" id="dialog-cancel-btn" class="btn-ghost-pill">Cancel</button>
+                <button type="button" id="dialog-confirm-btn" class="btn-destructive-pill">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
