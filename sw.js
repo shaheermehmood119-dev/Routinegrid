@@ -1,4 +1,4 @@
-const CACHE_NAME = 'routinegrid-v13';
+const CACHE_NAME = 'routinegrid-v14';
 const ASSETS = [
   './',
   './index.html',

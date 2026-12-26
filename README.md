@@ -19,7 +19,7 @@ RoutineGrid is a calm, minimalist Progressive Web App (PWA) designed to turn dai
 
 ## Quick Start
 
-1. **Live App:** Open [routinegrid.netlify.app](https://routinegrid.netlify.app) and tap **Install App** or **Add to Home Screen**.
+1. **Live App:** Open [routinegrid.vercel.app](https://routinegrid.vercel.app) and tap **Install App** or **Add to Home Screen**.
 2. **Local Run:**
    ```bash
    git clone https://github.com/shaheermehmood119-dev/Routinegrid.git

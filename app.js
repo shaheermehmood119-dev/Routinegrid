@@ -66,8 +66,8 @@ function hydrateStaticIcons() {
 }
 
 /* ── SUPABASE CLIENT & AUTH ───────────────────────────────────────── */
-const SUPABASE_URL = 'https://fsaghxaosbaumposjjzo.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZzYWdoeGFvc2JhdW1wb3NqanpvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM3MDEzNjAsImV4cCI6MjA5OTI3NzM2MH0.ljV1gqD68fSFkcqIsKn-BtmboAYUIaisiIZjO44rGbk';
+const SUPABASE_URL = 'https://enodkkgrbrngsjnwztbu.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_seX1Mxw-FHRhl8n59VBV3A_GYmZsqry';
 
 let supabaseClient = null;
 try {
