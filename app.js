@@ -206,7 +206,13 @@ function applyTheme(theme) {
         document.documentElement.removeAttribute('data-theme');
     }
     const metaTheme = document.getElementById('meta-theme-color');
-    if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#141513' : '#F7F6F1');
+    if (metaTheme) metaTheme.setAttribute('content', resolved === 'dark' ? '#131513' : '#F7F6F1');
+    const themeBtn = document.getElementById('topbar-theme-btn');
+    if (themeBtn) {
+        themeBtn.innerHTML = svgIcon(resolved === 'dark' ? 'sun' : 'moon', 17);
+        themeBtn.setAttribute('aria-label', resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        themeBtn.setAttribute('title', resolved === 'dark' ? 'Light mode' : 'Dark mode');
+    }
     localStorage.setItem(THEME_STORAGE_KEY, resolved);
 }
 
@@ -1271,14 +1277,17 @@ function buildPomodoroInstrument(isFullPage = false) {
         </button>
     `).join('');
 
+    const cyclePos = pomo.sessions % 4;
+    const cycleDots = [0, 1, 2, 3].map((i) => `<span class="pomo-dot${i < cyclePos || (pomo.sessions > 0 && cyclePos === 0) ? ' filled' : ''}" aria-hidden="true"></span>`).join('');
+
     return `
-        <section class="sheet pomo-instrument" aria-label="Focus timer">
+        <section class="sheet pomo-instrument${pomo.running ? ' is-running' : ''}" aria-label="Focus timer">
             <div class="pomo-head">
                 <div class="pomo-live-badge">
                     <span id="pomo-live-dot" class="live-dot${pomo.running ? ' running' : ''}" aria-hidden="true"></span>
                     <span class="micro-label">${escapeHTML(modeTitle)}</span>
                 </div>
-                ${!isFullPage ? `<button type="button" class="btn-icon-sm" data-tab="focus" aria-label="Open full focus view">${svgIcon('maximize', 16)}</button>` : ''}
+                ${!isFullPage ? `<button type="button" class="btn-icon-sm" data-tab="focus" aria-label="Open full focus view" title="Expand focus view">${svgIcon('maximize', 16)}</button>` : ''}
             </div>
 
             <div class="segmented-control" role="tablist" aria-label="Timer mode">
@@ -1300,17 +1309,20 @@ function buildPomodoroInstrument(isFullPage = false) {
             </div>
 
             <div class="pomo-controls">
-                <button type="button" class="btn-icon-sm" data-pomo-action="reset" aria-label="Reset timer">${svgIcon('rotateCcw', 18)}</button>
+                <button type="button" class="btn-icon-sm" data-pomo-action="reset" aria-label="Reset timer" title="Reset">${svgIcon('rotateCcw', 17)}</button>
                 <button type="button" class="btn-accent-pill" data-pomo-action="toggle" aria-label="${pomo.running ? 'Pause timer' : 'Start timer'}">
                     ${svgIcon(pomo.running ? 'pause' : 'play', 16)}
                     <span>${pomo.running ? 'Pause' : 'Start Focus'}</span>
                 </button>
-                <button type="button" class="btn-icon-sm" data-pomo-action="skip" aria-label="Skip to next phase">${svgIcon('skipForward', 18)}</button>
+                <button type="button" class="btn-icon-sm" data-pomo-action="skip" aria-label="Skip to next phase" title="Skip phase">${svgIcon('skipForward', 17)}</button>
             </div>
 
             <div class="pomo-sessions-row">
-                <span class="micro-label">Completed Sessions</span>
-                <span class="mono-num" style="font-weight:600;color:var(--ink-primary);">${pomo.sessions}</span>
+                <span class="micro-label">Sessions</span>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="pomo-cycle-dots" title="4-session Pomodoro cycle">${cycleDots}</div>
+                    <span class="mono-num" style="font-weight:600;color:var(--ink-primary);">${pomo.sessions}</span>
+                </div>
             </div>
         </section>
     `;
@@ -1392,14 +1404,16 @@ function buildDashboard() {
                                 ${svgIcon('flame', 12)}
                                 <span>${streak}d</span>
                             </span>
-                            ${idx > 0 ? `<button type="button" class="btn-card-action" data-action="move-habit-up" data-habit-id="${escapeHTML(h.id)}" aria-label="Move ${escapeHTML(h.name)} up">${svgIcon('arrowUp', 14)}</button>` : ''}
-                            ${idx < state.habits.length - 1 ? `<button type="button" class="btn-card-action" data-action="move-habit-down" data-habit-id="${escapeHTML(h.id)}" aria-label="Move ${escapeHTML(h.name)} down">${svgIcon('arrowDown', 14)}</button>` : ''}
-                            <button type="button" class="btn-card-action" data-action="edit-habit" data-habit-id="${escapeHTML(h.id)}" aria-label="Edit ${escapeHTML(h.name)}">
-                                ${svgIcon('edit2', 14)}
-                            </button>
-                            <button type="button" class="btn-card-action danger" data-action="delete-habit" data-habit-id="${escapeHTML(h.id)}" aria-label="Delete ${escapeHTML(h.name)}">
-                                ${svgIcon('trash2', 14)}
-                            </button>
+                            <div class="habit-card-tools">
+                                ${idx > 0 ? `<button type="button" class="btn-card-action" data-action="move-habit-up" data-habit-id="${escapeHTML(h.id)}" aria-label="Move ${escapeHTML(h.name)} up" title="Move up">${svgIcon('arrowUp', 14)}</button>` : ''}
+                                ${idx < state.habits.length - 1 ? `<button type="button" class="btn-card-action" data-action="move-habit-down" data-habit-id="${escapeHTML(h.id)}" aria-label="Move ${escapeHTML(h.name)} down" title="Move down">${svgIcon('arrowDown', 14)}</button>` : ''}
+                                <button type="button" class="btn-card-action" data-action="edit-habit" data-habit-id="${escapeHTML(h.id)}" aria-label="Edit ${escapeHTML(h.name)}" title="Edit habit">
+                                    ${svgIcon('edit2', 14)}
+                                </button>
+                                <button type="button" class="btn-card-action danger" data-action="delete-habit" data-habit-id="${escapeHTML(h.id)}" aria-label="Delete ${escapeHTML(h.name)}" title="Delete habit">
+                                    ${svgIcon('trash2', 14)}
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -1417,21 +1431,36 @@ function buildDashboard() {
             `;
         }).join('');
 
+    const bestStreak = state.habits.reduce((m, h) => Math.max(m, calculateStreak(h.history)), 0);
+    const ringCircumference = 2 * Math.PI * 35;
+    const ringOffset = ringCircumference * (1 - Math.max(0, Math.min(100, pct)) / 100);
+
     return `
         <section class="today-hero" aria-label="Daily overview">
             <div class="today-hero-copy">
                 <div class="micro-label">Today's Routine</div>
                 <h1 class="view-title">${getGreeting()}</h1>
                 <p class="view-subtitle">${escapeHTML(getContextualMotivation(doneToday, activeTotal))}</p>
+                <div class="today-hero-stats">
+                    <span class="hero-chip">${svgIcon('checkSquare', 13)}<strong>${doneToday}/${activeTotal}</strong> done</span>
+                    <span class="hero-chip${bestStreak > 0 ? ' streak' : ''}">${svgIcon('flame', 13)}<strong>${bestStreak}d</strong> best streak</span>
+                    <span class="hero-chip">${svgIcon('timer', 13)}<strong>${pomo.sessions}</strong> focus session${pomo.sessions === 1 ? '' : 's'}</span>
+                </div>
             </div>
 
-            <div class="today-progress-card">
-                <div class="today-progress-meta">
-                    <span class="today-progress-count"><span class="mono-num">${doneToday}</span> of <span class="mono-num">${activeTotal}</span> habits completed</span>
-                    <span class="today-progress-pct">${pct}%</span>
+            <div class="today-ring-card" role="progressbar" aria-label="Daily habit completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
+                <div class="hero-ring-wrap">
+                    <svg class="hero-ring-svg" viewBox="0 0 84 84" aria-hidden="true">
+                        <circle class="hero-ring-track" cx="42" cy="42" r="35"/>
+                        <circle class="hero-ring-fill" cx="42" cy="42" r="35" stroke-dasharray="${ringCircumference.toFixed(2)}" stroke-dashoffset="${ringOffset.toFixed(2)}"/>
+                    </svg>
+                    <div class="hero-ring-label">
+                        <span class="hero-ring-pct">${pct}%</span>
+                    </div>
                 </div>
-                <div class="daily-bar-track" role="progressbar" aria-label="Daily habit completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
-                    <div class="daily-bar-fill" style="width:${pct}%"></div>
+                <div class="hero-ring-meta">
+                    <span class="hero-ring-title">Daily Progress</span>
+                    <span class="hero-ring-sub"><span class="mono-num">${doneToday}</span> of <span class="mono-num">${activeTotal}</span> habits</span>
                 </div>
             </div>
         </section>
@@ -1483,6 +1512,7 @@ function buildCalendarView() {
     for (let i = 0; i < firstDay; i++) {
         cells.push('<div aria-hidden="true"></div>');
     }
+    const activeTotalForHeat = Math.max(1, state.habits.filter((h) => !h.paused).length);
     for (let i = 1; i <= daysInMonth; i++) {
         const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
         let count = 0;
@@ -1490,11 +1520,12 @@ function buildCalendarView() {
             if (h.history?.[key] === true) count++;
         });
         totalThisMonth += count;
-        const heatClass = count === 0 ? 'heat-0' : count === 1 ? 'heat-1' : count <= 2 ? 'heat-2' : count <= 4 ? 'heat-3' : 'heat-4';
+        const pct = count === 0 ? 0 : Math.min(100, Math.round((count / activeTotalForHeat) * 100));
+        const heatClass = pct === 0 ? 'heat-0' : pct <= 25 ? 'heat-1' : pct <= 50 ? 'heat-2' : pct <= 75 ? 'heat-3' : 'heat-4';
         const todayClass = key === today ? ' is-today' : '';
         const selectedClass = key === selectedCalendarDate ? ' is-selected' : '';
         cells.push(`
-            <button type="button" class="calendar-cell ${heatClass}${todayClass}${selectedClass}" data-cal-date="${key}" aria-label="${key}: ${count} habits completed" aria-pressed="${key === selectedCalendarDate}">
+            <button type="button" class="calendar-cell ${heatClass}${todayClass}${selectedClass}" data-cal-date="${key}" title="${key}: ${count}/${state.habits.length} (${pct}%)" aria-label="${key}: ${count} habits completed (${pct}%)" aria-pressed="${key === selectedCalendarDate}">
                 <span>${i}</span>
             </button>
         `);
@@ -1608,13 +1639,14 @@ function buildInsightsView() {
     const monthlyRate = state.habits.length === 0 ? 0 : Math.min(100, Math.round((monthDone / (activeCount * 30)) * 100));
 
     // 7-day bar chart data
+    const todayKey = todayStr();
     const chartBars = last7Keys.map((k) => {
         const d = parseDateStr(k);
         const label = DAY_NAMES[d.getDay()].slice(0, 3);
         const doneOnDay = state.habits.filter((h) => h.history?.[k] === true).length;
         const pct = state.habits.length === 0 ? 0 : Math.round((doneOnDay / activeCount) * 100);
         return `
-            <div class="weekly-bar-col">
+            <div class="weekly-bar-col${k === todayKey ? ' is-today' : ''}">
                 <span class="weekly-bar-val">${doneOnDay}</span>
                 <div class="weekly-bar-track" title="${k}: ${doneOnDay} completed (${pct}%)">
                     <div class="weekly-bar-fill" style="height:${Math.min(100, pct)}%"></div>
@@ -1658,11 +1690,11 @@ function buildInsightsView() {
         ? '<p class="view-subtitle">No habits tracked yet.</p>'
         : ranked.map((h, i) => `
             <div class="leaderboard-row">
-                <span class="micro-label mono-num" style="width:24px;">#${i + 1}</span>
+                <span class="leaderboard-rank${i === 0 && h.pct > 0 ? ' top' : ''}">${i + 1}</span>
                 <span aria-hidden="true">${escapeHTML(h.emoji || '⚡')}</span>
                 <span style="flex:1;font-size:var(--text-sm);font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHTML(h.name)}</span>
                 <div class="leaderboard-bar"><div class="leaderboard-fill" style="width:${h.pct}%"></div></div>
-                <span class="mono-num" style="width:42px;text-align:right;font-size:var(--text-xs);">${h.pct}%</span>
+                <span class="mono-num" style="width:42px;text-align:right;font-size:var(--text-xs);font-weight:600;">${h.pct}%</span>
             </div>
         `).join('');
 
@@ -1705,7 +1737,7 @@ function buildInsightsView() {
             </div>
             <div class="sheet kpi-cell">
                 <div class="micro-label">Current Streak</div>
-                <div class="kpi-value accent">${currentMaxStreak}d</div>
+                <div class="kpi-value${currentMaxStreak > 0 ? ' warm' : ''}">${currentMaxStreak}d</div>
             </div>
             <div class="sheet kpi-cell">
                 <div class="micro-label">Longest Streak</div>
@@ -1911,11 +1943,30 @@ function renderView() {
     const container = document.getElementById('app-container');
     if (!container) return;
 
+    const prevInput = document.getElementById('new-habit-input');
+    const prevDraft = prevInput ? prevInput.value : null;
+    const wasInputFocused = prevInput && document.activeElement === prevInput;
+
     if (state.activeTab === 'calendar') container.innerHTML = buildCalendarView();
     else if (state.activeTab === 'insights') container.innerHTML = buildInsightsView();
     else if (state.activeTab === 'focus') container.innerHTML = buildFocusView();
     else if (state.activeTab === 'settings') container.innerHTML = buildSettingsView();
     else container.innerHTML = buildDashboard();
+
+    if (prevDraft) {
+        const nextInput = document.getElementById('new-habit-input');
+        if (nextInput) {
+            nextInput.value = prevDraft;
+            const counter = document.getElementById('new-habit-counter');
+            if (counter) {
+                const len = prevDraft.length;
+                counter.textContent = `${len}/60`;
+                counter.classList.toggle('visible', len >= 40);
+                counter.classList.toggle('at-limit', len >= 60);
+            }
+            if (wasInputFocused) nextInput.focus();
+        }
+    }
 
     highlightNav();
 }
@@ -1934,6 +1985,12 @@ function switchTab(name) {
     state.activeTab = name;
     saveState(false);
     renderView();
+    const container = document.getElementById('app-container');
+    if (container) {
+        container.classList.remove('view-animate');
+        void container.offsetWidth;
+        container.classList.add('view-animate');
+    }
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
@@ -2235,9 +2292,18 @@ function bindGlobalEvents() {
     const collapseBtn = document.getElementById('rail-collapse-btn');
     const rail = document.getElementById('app-rail');
     if (collapseBtn && rail) {
+        const initiallyCollapsed = localStorage.getItem('routinegrid_rail_collapsed') === 'true';
+        if (initiallyCollapsed) {
+            rail.classList.add('collapsed');
+            collapseBtn.setAttribute('aria-expanded', 'false');
+            collapseBtn.innerHTML = svgIcon('panelLeftOpen', 18);
+        }
         collapseBtn.addEventListener('click', () => {
             const collapsed = rail.classList.toggle('collapsed');
+            document.documentElement.setAttribute('data-rail-collapsed', String(collapsed));
+            localStorage.setItem('routinegrid_rail_collapsed', String(collapsed));
             collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+            collapseBtn.setAttribute('aria-label', collapsed ? 'Expand navigation rail' : 'Collapse navigation rail');
             collapseBtn.innerHTML = svgIcon(collapsed ? 'panelLeftOpen' : 'panelLeftClose', 18);
         });
     }
@@ -2364,7 +2430,7 @@ function bindGlobalEvents() {
                 renderView();
             } else if (action === 'toggle-theme') {
                 applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark');
-                renderView();
+                if (state.activeTab === 'settings') renderView();
             } else if (action === 'enable-notifications') {
                 if ('Notification' in window) {
                     Notification.requestPermission().then(() => renderView());

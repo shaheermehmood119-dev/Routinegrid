@@ -5,30 +5,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <!-- White-Hat Technical SEO -->
+    <!-- Technical SEO -->
     <title>RoutineGrid — Free Habit Tracker &amp; Pomodoro Focus Timer</title>
-    <meta name="description" content="Free offline-first habit tracker and Pomodoro focus timer PWA. Build daily routines, track streaks, and sync across devices with no login required.">
-    <meta name="keywords" content="habit tracker, pomodoro timer, daily routine planner, offline habit tracker, focus timer PWA, streak tracker">
-    <meta name="robots" content="index, follow">
+    <meta name="description" content="Free offline-first habit tracker and Pomodoro focus timer PWA. Build daily routines, visualize streaks on a consistency heatmap, and optionally sync across devices.">
+    <meta name="keywords" content="habit tracker, pomodoro timer, daily routine planner, offline habit tracker, focus timer PWA, streak tracker, consistency heatmap">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="author" content="RoutineGrid">
     <meta name="application-name" content="RoutineGrid">
+    <meta name="color-scheme" content="light dark">
     <link rel="canonical" href="https://routinegrid.netlify.app/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://routinegrid.netlify.app/">
     <meta property="og:title" content="RoutineGrid — Free Habit Tracker &amp; Pomodoro Focus Timer">
-    <meta property="og:description" content="Track daily habits, run Pomodoro deep-work blocks, and optionally sync across devices. Offline-first PWA.">
+    <meta property="og:description" content="Track daily habits, run Pomodoro deep-work blocks, view consistency heatmaps, and optionally sync across devices. Offline-first PWA.">
     <meta property="og:image" content="https://routinegrid.netlify.app/icon-512.png">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="512">
     <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="RoutineGrid app icon — minimalist habit tracker and Pomodoro timer">
     <meta property="og:site_name" content="RoutineGrid">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="RoutineGrid — Free Habit Tracker &amp; Pomodoro Focus Timer">
-    <meta name="twitter:description" content="Offline-first habit tracker and Pomodoro workstation with optional cloud sync.">
+    <meta name="twitter:description" content="Offline-first habit tracker and Pomodoro workstation with streaks, heatmaps, and optional cloud sync.">
     <meta name="twitter:image" content="https://routinegrid.netlify.app/icon-512.png">
+    <meta name="twitter:image:alt" content="RoutineGrid app icon">
 
     <!-- Truthful Application Schema -->
     <script type="application/ld+json">
@@ -36,12 +41,23 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "RoutineGrid",
-        "description": "An offline-first habit tracker and Pomodoro focus timer with optional Supabase cloud sync.",
+        "alternateName": "RoutineGrid Habit Tracker",
+        "description": "An offline-first habit tracker and Pomodoro focus timer with streaks, consistency heatmaps, and optional Supabase cloud sync.",
         "url": "https://routinegrid.netlify.app/",
+        "image": "https://routinegrid.netlify.app/icon-512.png",
         "applicationCategory": "ProductivityApplication",
         "operatingSystem": "Any",
-        "dateModified": "2026-12-06",
-        "featureList": ["Daily habit tracking", "25-minute Pomodoro focus timer", "Consistency heatmap calendar", "Offline-first PWA", "Optional cloud sync"],
+        "browserRequirements": "Requires JavaScript. Modern browser recommended.",
+        "inLanguage": "en",
+        "dateModified": "2026-12-25",
+        "featureList": [
+            "Daily habit tracking with 7-day matrix",
+            "Customizable Pomodoro focus timer with cycle tracking",
+            "Percentage-scaled consistency heatmap calendar",
+            "Streaks, XP progression, and analytics insights",
+            "Offline-first PWA with light and dark themes",
+            "JSON backup export/import and optional cloud sync"
+        ],
         "isAccessibleForFree": true,
         "offers": {
             "@type": "Offer",
@@ -53,12 +69,18 @@
 
     <!-- PWA & Icons -->
     <meta name="theme-color" content="#F7F6F1" id="meta-theme-color">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="RoutineGrid">
     <meta name="google-site-verification" content="25raMILiXhWz3XLYfS7EcSu5n2YnBIuqAcz_3lXwp-0">
+
+    <!-- Zero-flash Theme & Rail State -->
+    <script src="theme-init.js"></script>
 
     <!-- Typography: Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,11 +173,15 @@
                         <span class="xp-text" id="xp-text-display">0/100</span>
                     </div>
 
+                    <button type="button" id="topbar-theme-btn" class="topbar-theme-btn" data-action="toggle-theme" aria-label="Switch to dark mode" title="Dark mode">
+                        <span data-icon="moon"></span>
+                    </button>
+
                     <div class="user-menu-wrap" id="user-menu-wrap"></div>
                 </div>
             </header>
 
-            <main id="app-container" class="workspace-main" aria-live="polite" aria-atomic="false"><h1 class="view-title sr-only">RoutineGrid — Free Habit Tracker &amp; Pomodoro Focus Timer</h1><noscript><p>RoutineGrid is a free, offline-first habit tracker and Pomodoro focus timer PWA with streaks, consistency heatmaps, and optional cloud sync.</p></noscript></main>
+            <main id="app-container" class="workspace-main" aria-live="polite" aria-atomic="false"><h1 class="view-title sr-only">RoutineGrid — Free Habit Tracker &amp; Pomodoro Focus Timer</h1><noscript><div class="sheet" style="padding:24px;max-width:640px;margin:24px auto;"><h2>RoutineGrid — Habit Tracker &amp; Pomodoro Focus Timer</h2><p>RoutineGrid is a free, offline-first habit tracker and Pomodoro focus timer PWA. Build daily routines, track streaks, visualize progress on a consistency heatmap, and optionally sync across devices. Enable JavaScript to use the interactive workspace.</p></div></noscript></main>
         </div>
     </div>
 

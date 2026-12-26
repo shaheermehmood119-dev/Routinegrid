@@ -1,7 +1,8 @@
-const CACHE_NAME = 'routinegrid-v12';
+const CACHE_NAME = 'routinegrid-v13';
 const ASSETS = [
   './',
   './index.html',
+  './theme-init.js',
   './design-tokens.css',
   './style.css',
   './app.js',
